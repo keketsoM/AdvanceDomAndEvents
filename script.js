@@ -74,14 +74,14 @@ const btnScrollTo = document.querySelector('.btn--scroll-to');
 const section1 = document.querySelector('#section--1');
 
 btnScrollTo.addEventListener('click', function (e) {
-  const s1coords = section1.getBoundingClientRect();
-  console.log(s1coords);
+  // const s1coords = section1.getBoundingClientRect();
+  // console.log(s1coords);
 
-  console.log(e.target.getBoundingClientRect());
+  // console.log(e.target.getBoundingClientRect());
 
-  console.log(btnScrollTo.getBoundingClientRect());
+  // console.log(btnScrollTo.getBoundingClientRect());
 
-  console.log('height/width viewport', window.pageXOffset, window.pageYOffset);
+  // console.log('height/width viewport', window.pageXOffset, window.pageYOffset);
 
   // window.scrollTo(
   //   s1coords.left + window.pageXOffset,
@@ -94,4 +94,35 @@ btnScrollTo.addEventListener('click', function (e) {
   //   behavior:'smooth'})
 
   section1.scrollIntoView({ behavior: 'smooth' });
+});
+
+const h1 = document.querySelector('h1');
+
+h1.addEventListener('mouseenter', function (e) {
+  alert('addEventListener: Great! You are reading the heading :D');
+});
+////////////////////////////////////////////////////////////////////////
+//Page navigation
+
+// //without delegate event
+// document.querySelectorAll('.nav__link').forEach(function (el) {
+//   console.log(el);
+//   el.addEventListener('click', function (e) {
+//     e.preventDefault();
+//     console.log(this);
+//     console.log(this.getAttribute('href'));
+//     const id = this.getAttribute('href');
+//     document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+//   });
+// });
+
+//with delegate event
+document.querySelector('.nav__links').addEventListener('click', function (e) {
+  e.preventDefault();
+  console.log(e.target.getAttribute('href'));
+  //matching strategy
+  if (e.target.classList.contains('nav__link')) {
+    const id = e.target.getAttribute('href');
+    document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+  }
 });
