@@ -126,3 +126,28 @@ document.querySelector('.nav__links').addEventListener('click', function (e) {
     document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
   }
 });
+
+const tab = document.querySelectorAll('.operations__tab');
+const content = document.querySelectorAll('.operations__content');
+const container = document.querySelector('.operations__tab-container');
+
+container.addEventListener('click', function (el) {
+  const clicked = el.target.closest('.operations__tab');
+  console.log(clicked);
+
+  // Guard clause
+  if (!clicked) return;
+  //Active tab
+  tab.forEach(function (e) {
+    e.classList.remove('operations__tab--active');
+  });
+  clicked.classList.add('operations__tab--active');
+
+  //Activate content area
+  content.forEach(function (e) {
+    e.classList.remove('operations__content--active');
+  });
+  document
+    .querySelector(`.operations__content--${clicked.dataset.tab}`)
+    .classList.add('operations__content--active');
+});
