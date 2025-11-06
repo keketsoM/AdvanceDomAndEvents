@@ -170,3 +170,19 @@ const handleHover = function (e) {
 // Passing "arugument" into handler
 nav.addEventListener('mouseover', handleHover.bind(0.5));
 nav.addEventListener('mouseout', handleHover.bind(1));
+
+// Sticky navigation
+// const initinal = section1.getBoundingClientRect();
+// console.log(initinal);
+// window.addEventListener('scroll', function (e) {
+//   // console.log(this.window.scrollY);
+
+//   if (this.window.scrollY > initinal.top) {
+//     nav.classList.add('sticky');
+//   } else {
+//     nav.classList.remove('sticky');
+//   }
+// });
+
+// Sticky navigation: Intersection Observer API
+
