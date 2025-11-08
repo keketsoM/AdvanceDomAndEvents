@@ -185,4 +185,42 @@ nav.addEventListener('mouseout', handleHover.bind(1));
 // });
 
 // Sticky navigation: Intersection Observer API
+const navheight = nav.getBoundingClientRect().height;
+const headers = document.querySelector('.header');
+const obsCallback = function (entries, observer) {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) {
+      nav.classList.add('sticky');
+    } else {
+      nav.classList.remove('sticky');
+    }
+  });
+};
+const obsOptions = {
+  root: null,
+  threshold: 0,
+  rootMargin: `-${navheight}px`,
+};
+const headeroObserver = new IntersectionObserver(obsCallback, obsOptions);
+headeroObserver.observe(headers);
 
+//Reveal Elements on scoll (Sections)
+const allSections = document.querySelectorAll('.section');
+
+const revealSection = function (entries, observer) {
+  const [entry] = entries;
+  console.log(entry);
+  if (!entry.isIntersecting) return;
+  entry.target.classList.remove('section--hidden');
+  observer.unobserve(entry.target);
+};
+
+const sectionObserver = new IntersectionObserver(revealSection, {
+  root: null,
+  threshold: 0.15,
+});
+
+allSections.forEach(sections => {
+  sectionObserver.observe(sections);
+  sections.classList.add('section--hidden');
+});
