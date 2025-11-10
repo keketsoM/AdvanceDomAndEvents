@@ -130,7 +130,6 @@ const container = document.querySelector('.operations__tab-container');
 
 container.addEventListener('click', function (el) {
   const clicked = el.target.closest('.operations__tab');
-  console.log(clicked);
 
   // Guard clause
   if (!clicked) return;
@@ -154,7 +153,6 @@ container.addEventListener('click', function (el) {
 const nav = document.querySelector('.nav');
 const handleHover = function (e) {
   if (e.target.classList.contains('nav__link')) {
-    console.log(e.target);
     const link = e.target;
     const siblings = link.closest('.nav').querySelectorAll('.nav__link');
     const logo = link.closest('.nav').querySelector('img');
@@ -209,7 +207,7 @@ const allSections = document.querySelectorAll('.section');
 
 const revealSection = function (entries, observer) {
   // const [entry] = entries;
-  // console.log(entry);
+
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
     entry.target.classList.remove('section--hidden');
@@ -225,4 +223,32 @@ const sectionObserver = new IntersectionObserver(revealSection, {
 allSections.forEach(sections => {
   sectionObserver.observe(sections);
   sections.classList.add('section--hidden');
+});
+
+// Lazy Loading images
+const imgTargets = document.querySelectorAll('img[data-src]');
+
+const lazyImage = function (entries, observer) {
+  const [entry] = entries;
+  console.log(entry);
+
+  // entries.forEach(entry => {
+  if (!entry.isIntersecting) {
+    return;
+  } else {
+    entry.target.src = entry.target.dataset.src;
+    entry.target.addEventListener('load', function () {
+      entry.target.classList.remove('lazy-img');
+      observer.unobserve(entry.target);
+    });
+  }
+};
+const imagesObserver = new IntersectionObserver(lazyImage, {
+  root: null,
+  threshold: 0,
+  rootMargin: '200px',
+});
+
+imgTargets.forEach(img => {
+  imagesObserver.observe(img);
 });
